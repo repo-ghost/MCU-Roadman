@@ -19,7 +19,7 @@ python downloader.py          # download missing posters
 python downloader.py --force  # re-download everything
 ```
 
-See [`assets/posters/README.md`](assets/posters/README.md) for details. Missing artwork is handled gracefully with a numbered placeholder, and poster images are lazy-loaded so the page stays quick, especially on mobile.
+The same run also fetches the hero banner shown at the top of the page (`assets/banner.jpg`, from Wikimedia Commons, CC BY-SA). See [`assets/posters/README.md`](assets/posters/README.md) for details. Missing artwork is handled gracefully with a numbered placeholder, and poster images are lazy-loaded so the page stays quick, especially on mobile.
 
 ## Features
 

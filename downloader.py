@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download every poster used by the MCU Roadmap site into assets/posters/.
+"""Download every poster used by the MCU Roadmap site into assets/posters/, plus the hero banner into assets/banner.jpg.
 
 One run fetches the poster image from each title's Wikipedia article
 (via the Wikipedia PageImages API, with an og:image fallback) and saves
@@ -29,6 +29,16 @@ from pathlib import Path
 
 USER_AGENT = "MCU-Roadmap/1.0 (poster downloader; python-urllib)"
 TIMEOUT = 30
+
+# Hero banner shown on the right side of the hero (assets/banner.jpg).
+# Wikimedia Commons, CC BY-SA 2.0: "The Avengers Cast 2010 Comic-Con cropped.jpg"
+# (the repo ships an ensemble-art banner.jpg; this is only fetched when the
+# file is missing, or on every run with --force).
+BANNER_URL = (
+    "https://commons.wikimedia.org/wiki/Special:FilePath/"
+    "The_Avengers_Cast_2010_Comic-Con_cropped.jpg?width=1600"
+)
+BANNER_NAME = "banner.jpg"
 
 # (title shown on the site, Wikipedia article title)
 # Keep the titles in sync with the `titles` list in app.js.
@@ -156,6 +166,20 @@ def main():
     downloaded = skipped = 0
     failures = []
     total = len(POSTERS)
+
+    banner_dest = out_dir.parent / BANNER_NAME
+    if banner_dest.exists() and not args.force:
+        print(f"Hero banner: skipped (already exists) -> {banner_dest}")
+    else:
+        try:
+            banner_data = fetch(BANNER_URL)
+            if not is_image(banner_data):
+                raise RuntimeError("downloaded file is not an image")
+            banner_dest.write_bytes(banner_data)
+            print(f"Hero banner: OK ({len(banner_data) // 1024} KB) -> {banner_dest}")
+        except Exception as exc:  # banner is decorative; never block the posters
+            failures.append((f"Hero banner ({BANNER_NAME})", str(exc)))
+            print(f"Hero banner: FAILED ({exc})")
 
     for index, (title, wiki_title) in enumerate(POSTERS, start=1):
         dest = out_dir / f"{slugify(title)}.jpg"
