@@ -63,7 +63,6 @@ const list = document.querySelector('#roadmap-list');
 const search = document.querySelector('#search');
 const empty = document.querySelector('#empty-state');
 let watched = loadWatched();
-let activeFilter = 'all';
 
 function loadWatched() {
   try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')); }
@@ -81,11 +80,7 @@ function posterPath(title) {
 }
 function render() {
   const query = search.value.trim().toLowerCase();
-  const visible = titles.map((item, index) => ({ ...item, index })).filter(item => {
-    const isWatched = watched.has(item.title);
-    return item.title.toLowerCase().includes(query) &&
-      (activeFilter === 'all' || (activeFilter === 'watched' ? isWatched : !isWatched));
-  });
+  const visible = titles.map((item, index) => ({ ...item, index })).filter(item => item.title.toLowerCase().includes(query));
   const groups = new Map();
   visible.forEach(item => {
     if (!groups.has(item.group)) groups.set(item.group, []);
@@ -176,9 +171,4 @@ function render() {
   document.querySelector('#entry-count').textContent = `${titles.length} TITLES`;
 }
 search.addEventListener('input', render);
-document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
-  activeFilter = button.dataset.filter;
-  document.querySelectorAll('.filter').forEach(filter => filter.classList.toggle('active', filter === button));
-  render();
-}));
 render();

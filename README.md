@@ -24,6 +24,6 @@ See [`assets/posters/README.md`](assets/posters/README.md) for details. Missing 
 ## Features
 
 - Responsive layout for phones, tablets, and desktop
-- Search and watched / unwatched filters
+- Search by title
 - Local browser storage for watched titles
 - Lightweight, dependency-free JavaScript
