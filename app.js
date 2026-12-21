@@ -47,6 +47,8 @@ const titles = [
   { title: 'Captain America: Brave New World', group: 'Beyond the Saga' },
   { title: 'Thunderbolts*', group: 'Beyond the Saga' },
   { title: 'The Fantastic Four: First Steps', group: 'Beyond the Saga' },
+  { title: 'Spider-Man: Brand New Day', group: 'Beyond the Saga' },
+  { title: 'Avengers: Doomsday', group: 'Beyond the Saga' },
   { title: 'Loki S1 & S2', group: 'Multiverse series' },
   { title: 'Ghost Rider', group: 'Related Marvel stories' },
   { title: 'Ghost Rider: Spirit of Vengeance', group: 'Related Marvel stories' },
