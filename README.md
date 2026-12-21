@@ -12,7 +12,14 @@ In the repository settings, open **Pages**, choose **Deploy from a branch**, sel
 
 ## Poster images
 
-Add JPEG images under `posters/` with lowercase, hyphenated filenames based on the movie or series title. See [`posters/README.md`](posters/README.md) for examples. Missing artwork is handled gracefully. The image files are lazy-loaded so the page stays quick, especially on mobile.
+Posters live in `assets/posters/` with lowercase, hyphenated filenames based on the movie or series title. Run the downloader once to fetch them all from Wikipedia:
+
+```bash
+python downloader.py          # download missing posters
+python downloader.py --force  # re-download everything
+```
+
+See [`assets/posters/README.md`](assets/posters/README.md) for details. Missing artwork is handled gracefully with a numbered placeholder, and poster images are lazy-loaded so the page stays quick, especially on mobile.
 
 ## Features
 

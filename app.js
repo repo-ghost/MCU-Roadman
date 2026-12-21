@@ -1,60 +1,61 @@
 'use strict';
 
-// Edit this list or add poster images in posters/ using the matching file name.
-// Example: posters/iron-man.jpg for "Iron Man".
+// Posters live in assets/posters/ — run `python downloader.py` once to fetch them all.
+// `tag` is the pill shown top-left on each card (phase / series / related …).
+// The numbered pill top-right is the watch-order number; click it to mark watched.
 const titles = [
-  { title: 'Hulk', group: 'Optional prelude', optional: true },
-  { title: 'Spider-Man', group: 'Pre-MCU beginnings' },
-  { title: 'Spider-Man 2', group: 'Pre-MCU beginnings' },
-  { title: 'Spider-Man 3', group: 'Pre-MCU beginnings' },
-  { title: 'The Amazing Spider-Man', group: 'Pre-MCU beginnings' },
-  { title: 'The Amazing Spider-Man 2', group: 'Pre-MCU beginnings' },
-  { title: 'Iron Man', group: 'The Infinity Saga · Phase One' },
-  { title: 'The Incredible Hulk', group: 'The Infinity Saga · Phase One' },
-  { title: 'Iron Man 2', group: 'The Infinity Saga · Phase One' },
-  { title: 'Thor', group: 'The Infinity Saga · Phase One' },
-  { title: 'Captain America: The First Avenger', group: 'The Infinity Saga · Phase One' },
-  { title: 'The Avengers', group: 'The Infinity Saga · Phase One' },
-  { title: 'Iron Man 3', group: 'The Infinity Saga · Phase Two' },
-  { title: 'Thor: The Dark World', group: 'The Infinity Saga · Phase Two' },
-  { title: 'Captain America: The Winter Soldier', group: 'The Infinity Saga · Phase Two' },
-  { title: 'Guardians of the Galaxy', group: 'The Infinity Saga · Phase Two' },
-  { title: 'Avengers: Age of Ultron', group: 'The Infinity Saga · Phase Two' },
-  { title: 'Ant-Man', group: 'The Infinity Saga · Phase Two' },
-  { title: 'Captain America: Civil War', group: 'The Infinity Saga · Phase Three' },
-  { title: 'Doctor Strange', group: 'The Infinity Saga · Phase Three' },
-  { title: 'Guardians of the Galaxy Vol. 2', group: 'The Infinity Saga · Phase Three' },
-  { title: 'Spider-Man: Homecoming', group: 'The Infinity Saga · Phase Three' },
-  { title: 'Thor: Ragnarok', group: 'The Infinity Saga · Phase Three' },
-  { title: 'Black Panther', group: 'The Infinity Saga · Phase Three' },
-  { title: 'Avengers: Infinity War', group: 'The Infinity Saga · Phase Three' },
-  { title: 'Ant-Man and the Wasp', group: 'The Infinity Saga · Phase Three' },
-  { title: 'Captain Marvel', group: 'The Infinity Saga · Phase Three' },
-  { title: 'Avengers: Endgame', group: 'The Infinity Saga · Phase Three' },
-  { title: 'Spider-Man: Far From Home', group: 'The Infinity Saga · Phase Three' },
-  { title: 'Black Widow', group: 'The Multiverse Saga' },
-  { title: 'Shang-Chi and the Legend of the Ten Rings', group: 'The Multiverse Saga' },
-  { title: 'Eternals', group: 'The Multiverse Saga' },
-  { title: 'Spider-Man: No Way Home', group: 'The Multiverse Saga' },
-  { title: 'WandaVision', group: 'The Multiverse Saga · Series' },
-  { title: 'Doctor Strange in the Multiverse of Madness', group: 'The Multiverse Saga' },
-  { title: 'Thor: Love and Thunder', group: 'The Multiverse Saga' },
-  { title: 'Black Panther: Wakanda Forever', group: 'The Multiverse Saga' },
-  { title: 'Ant-Man and the Wasp: Quantumania', group: 'The Multiverse Saga' },
-  { title: 'Guardians of the Galaxy Vol. 3', group: 'The Multiverse Saga' },
-  { title: 'The Marvels', group: 'The Multiverse Saga' },
-  { title: 'Deadpool & Wolverine', group: 'Beyond the Saga' },
-  { title: 'Captain America: Brave New World', group: 'Beyond the Saga' },
-  { title: 'Thunderbolts*', group: 'Beyond the Saga' },
-  { title: 'The Fantastic Four: First Steps', group: 'Beyond the Saga' },
-  { title: 'Spider-Man: Brand New Day', group: 'Beyond the Saga' },
-  { title: 'Avengers: Doomsday', group: 'Beyond the Saga' },
-  { title: 'Loki S1 & S2', group: 'Multiverse series' },
-  { title: 'Ghost Rider', group: 'Related Marvel stories' },
-  { title: 'Ghost Rider: Spirit of Vengeance', group: 'Related Marvel stories' },
-  { title: 'Moon Knight', group: 'Related Marvel stories' },
-  { title: 'All X-Men Movies', group: 'Related Marvel stories', optional: true },
-  { title: 'DareDevil', group: 'Related Marvel stories', optional: true }
+  { title: 'Hulk', year: '2003', group: 'Optional prelude', tag: 'Prelude', optional: true },
+  { title: 'Spider-Man', year: '2002', group: 'Pre-MCU beginnings', tag: 'Pre-MCU' },
+  { title: 'Spider-Man 2', year: '2004', group: 'Pre-MCU beginnings', tag: 'Pre-MCU' },
+  { title: 'Spider-Man 3', year: '2007', group: 'Pre-MCU beginnings', tag: 'Pre-MCU' },
+  { title: 'The Amazing Spider-Man', year: '2012', group: 'Pre-MCU beginnings', tag: 'Pre-MCU' },
+  { title: 'The Amazing Spider-Man 2', year: '2014', group: 'Pre-MCU beginnings', tag: 'Pre-MCU' },
+  { title: 'Iron Man', year: '2008', group: 'The Infinity Saga · Phase One', tag: 'Phase 1' },
+  { title: 'The Incredible Hulk', year: '2008', group: 'The Infinity Saga · Phase One', tag: 'Phase 1' },
+  { title: 'Iron Man 2', year: '2010', group: 'The Infinity Saga · Phase One', tag: 'Phase 1' },
+  { title: 'Thor', year: '2011', group: 'The Infinity Saga · Phase One', tag: 'Phase 1' },
+  { title: 'Captain America: The First Avenger', year: '2011', group: 'The Infinity Saga · Phase One', tag: 'Phase 1' },
+  { title: 'The Avengers', year: '2012', group: 'The Infinity Saga · Phase One', tag: 'Phase 1' },
+  { title: 'Iron Man 3', year: '2013', group: 'The Infinity Saga · Phase Two', tag: 'Phase 2' },
+  { title: 'Thor: The Dark World', year: '2013', group: 'The Infinity Saga · Phase Two', tag: 'Phase 2' },
+  { title: 'Captain America: The Winter Soldier', year: '2014', group: 'The Infinity Saga · Phase Two', tag: 'Phase 2' },
+  { title: 'Guardians of the Galaxy', year: '2014', group: 'The Infinity Saga · Phase Two', tag: 'Phase 2' },
+  { title: 'Avengers: Age of Ultron', year: '2015', group: 'The Infinity Saga · Phase Two', tag: 'Phase 2' },
+  { title: 'Ant-Man', year: '2015', group: 'The Infinity Saga · Phase Two', tag: 'Phase 2' },
+  { title: 'Captain America: Civil War', year: '2016', group: 'The Infinity Saga · Phase Three', tag: 'Phase 3' },
+  { title: 'Doctor Strange', year: '2016', group: 'The Infinity Saga · Phase Three', tag: 'Phase 3' },
+  { title: 'Guardians of the Galaxy Vol. 2', year: '2017', group: 'The Infinity Saga · Phase Three', tag: 'Phase 3' },
+  { title: 'Spider-Man: Homecoming', year: '2017', group: 'The Infinity Saga · Phase Three', tag: 'Phase 3' },
+  { title: 'Thor: Ragnarok', year: '2017', group: 'The Infinity Saga · Phase Three', tag: 'Phase 3' },
+  { title: 'Black Panther', year: '2018', group: 'The Infinity Saga · Phase Three', tag: 'Phase 3' },
+  { title: 'Avengers: Infinity War', year: '2018', group: 'The Infinity Saga · Phase Three', tag: 'Phase 3' },
+  { title: 'Ant-Man and the Wasp', year: '2018', group: 'The Infinity Saga · Phase Three', tag: 'Phase 3' },
+  { title: 'Captain Marvel', year: '2019', group: 'The Infinity Saga · Phase Three', tag: 'Phase 3' },
+  { title: 'Avengers: Endgame', year: '2019', group: 'The Infinity Saga · Phase Three', tag: 'Phase 3' },
+  { title: 'Spider-Man: Far From Home', year: '2019', group: 'The Infinity Saga · Phase Three', tag: 'Phase 3' },
+  { title: 'Black Widow', year: '2021', group: 'The Multiverse Saga', tag: 'Phase 4' },
+  { title: 'Shang-Chi and the Legend of the Ten Rings', year: '2021', group: 'The Multiverse Saga', tag: 'Phase 4' },
+  { title: 'Eternals', year: '2021', group: 'The Multiverse Saga', tag: 'Phase 4' },
+  { title: 'Spider-Man: No Way Home', year: '2021', group: 'The Multiverse Saga', tag: 'Phase 4' },
+  { title: 'WandaVision', year: '2021', group: 'The Multiverse Saga · Series', tag: 'Phase 4 · Series' },
+  { title: 'Doctor Strange in the Multiverse of Madness', year: '2022', group: 'The Multiverse Saga', tag: 'Phase 4' },
+  { title: 'Thor: Love and Thunder', year: '2022', group: 'The Multiverse Saga', tag: 'Phase 4' },
+  { title: 'Black Panther: Wakanda Forever', year: '2022', group: 'The Multiverse Saga', tag: 'Phase 4' },
+  { title: 'Ant-Man and the Wasp: Quantumania', year: '2023', group: 'The Multiverse Saga', tag: 'Phase 4' },
+  { title: 'Guardians of the Galaxy Vol. 3', year: '2023', group: 'The Multiverse Saga', tag: 'Phase 4' },
+  { title: 'The Marvels', year: '2023', group: 'The Multiverse Saga', tag: 'Phase 4' },
+  { title: 'Deadpool & Wolverine', year: '2024', group: 'Beyond the Saga', tag: 'Phase 5' },
+  { title: 'Captain America: Brave New World', year: '2025', group: 'Beyond the Saga', tag: 'Phase 5' },
+  { title: 'Thunderbolts*', year: '2025', group: 'Beyond the Saga', tag: 'Phase 5' },
+  { title: 'The Fantastic Four: First Steps', year: '2025', group: 'Beyond the Saga', tag: 'Phase 6' },
+  { title: 'Spider-Man: Brand New Day', year: '2026', group: 'Beyond the Saga', tag: 'Phase 6' },
+  { title: 'Avengers: Doomsday', year: '2026', group: 'Beyond the Saga', tag: 'Phase 6' },
+  { title: 'Loki S1 & S2', year: '2021', group: 'Multiverse series', tag: 'Series' },
+  { title: 'Ghost Rider', year: '2007', group: 'Related Marvel stories', tag: 'Related' },
+  { title: 'Ghost Rider: Spirit of Vengeance', year: '2011', group: 'Related Marvel stories', tag: 'Related' },
+  { title: 'Moon Knight', year: '2022', group: 'Related Marvel stories', tag: 'Series' },
+  { title: 'All X-Men Movies', year: '2000–2020', group: 'Related Marvel stories', tag: 'Related', optional: true },
+  { title: 'DareDevil', year: '2015', group: 'Related Marvel stories', tag: 'Series', optional: true }
 ];
 
 const STORAGE_KEY = 'marvel-roadmap-watched-v1';
@@ -71,8 +72,12 @@ function loadWatched() {
 function persist() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...watched])); } catch { /* Private browsing can disable storage. */ }
 }
+function slugify(title) {
+  // Must match slugify() in downloader.py.
+  return title.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
 function posterPath(title) {
-  return `posters/${title.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.jpg`;
+  return `assets/posters/${slugify(title)}.jpg`;
 }
 function render() {
   const query = search.value.trim().toLowerCase();
@@ -92,14 +97,27 @@ function render() {
     section.className = 'timeline-group';
     const heading = document.createElement('div');
     heading.className = 'group-label';
-    heading.innerHTML = `<span class="group-dot" aria-hidden="true"></span><h3></h3><small>${items.length} ${items.length === 1 ? 'title' : 'titles'}</small>`;
+    heading.innerHTML = `<span class="group-bar" aria-hidden="true"></span><h3></h3><small>${items.length} ${items.length === 1 ? 'title' : 'titles'}</small>`;
     heading.querySelector('h3').textContent = group;
     const grid = document.createElement('div');
     grid.className = 'movie-grid';
     items.forEach(item => {
-      const card = document.createElement('article');
-      card.className = `movie-card${watched.has(item.title) ? ' is-watched' : ''}`;
+      const isWatched = watched.has(item.title);
       const number = String(item.index + 1).padStart(2, '0');
+
+      const card = document.createElement('article');
+      card.className = `poster-card${isWatched ? ' is-watched' : ''}`;
+
+      // Placeholder shown while the poster loads, or if it is missing.
+      const fallback = document.createElement('div');
+      fallback.className = 'poster-fallback';
+      fallback.setAttribute('aria-hidden', 'true');
+      fallback.style.setProperty('--hue', String((item.index * 53) % 360));
+      const fallbackNumber = document.createElement('span');
+      fallbackNumber.className = 'fallback-number';
+      fallbackNumber.textContent = number;
+      fallback.append(fallbackNumber);
+
       const image = document.createElement('img');
       image.className = 'poster';
       image.src = posterPath(item.title);
@@ -107,31 +125,48 @@ function render() {
       image.loading = 'lazy';
       image.decoding = 'async';
       image.onerror = () => { image.hidden = true; };
-      const info = document.createElement('div');
-      info.className = 'movie-info';
+
+      const shade = document.createElement('div');
+      shade.className = 'poster-shade';
+      shade.setAttribute('aria-hidden', 'true');
+
+      const top = document.createElement('div');
+      top.className = 'card-top';
+      const phase = document.createElement('span');
+      phase.className = 'phase-pill';
+      phase.textContent = item.tag;
+      const status = document.createElement('button');
+      status.type = 'button';
+      status.className = `status-pill${isWatched ? ' is-watched' : ''}`;
+      status.setAttribute('aria-pressed', String(isWatched));
+      status.setAttribute('aria-label', `Mark ${item.title} as ${isWatched ? 'unwatched' : 'watched'} (number ${item.index + 1})`);
+      status.title = isWatched ? 'Watched — click to undo' : 'Click to mark as watched';
+      status.textContent = `${isWatched ? '♥' : '○'} ${number}`;
+      status.addEventListener('click', () => {
+        if (watched.has(item.title)) watched.delete(item.title); else watched.add(item.title);
+        persist(); render();
+      });
+      top.append(phase, status);
+
+      const bottom = document.createElement('div');
+      bottom.className = 'card-bottom';
       const title = document.createElement('div');
       title.className = 'movie-title';
       title.textContent = item.title;
+      const meta = document.createElement('div');
+      meta.className = 'movie-meta';
+      const year = document.createElement('span');
+      year.textContent = item.year;
+      meta.append(year);
       if (item.optional) {
         const tag = document.createElement('span');
         tag.className = 'optional-tag';
         tag.textContent = 'OPTIONAL';
-        title.append(' ', tag);
+        meta.append(tag);
       }
-      const meta = document.createElement('div');
-      meta.className = 'movie-meta';
-      meta.textContent = `${item.index + 1} · ${item.group}`;
-      info.append(title, meta);
-      const toggle = document.createElement('input');
-      toggle.type = 'checkbox';
-      toggle.className = 'watch-toggle';
-      toggle.checked = watched.has(item.title);
-      toggle.setAttribute('aria-label', `Mark ${item.title} as watched`);
-      toggle.addEventListener('change', () => {
-        if (toggle.checked) watched.add(item.title); else watched.delete(item.title);
-        persist(); render();
-      });
-      card.append(number, image, info, toggle);
+      bottom.append(title, meta);
+
+      card.append(fallback, image, shade, top, bottom);
       grid.append(card);
     });
     section.append(heading, grid);
