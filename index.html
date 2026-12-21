@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="A clean, responsive watch-order roadmap for the Marvel Cinematic Universe and related stories.">
+  <title>Marvel Roadmap — Your Watch Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Marvel Roadmap home"><span class="brand-mark">M</span><span>MARVEL<span class="brand-light"> ROADMAP</span></span></a>
+    <a class="top-link" href="#roadmap">Explore timeline <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE ULTIMATE WATCH GUIDE</p>
+        <h1 id="hero-title">YOUR MARVEL<br><span>ROADMAP.</span></h1>
+        <p class="hero-copy">From the first spark to the multiverse. Follow the journey, mark what you've seen, and make this universe yours.</p>
+        <a class="primary-button" href="#roadmap">START THE JOURNEY <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span>ONE<br>UNIVERSE</span><b>∞</b></div>
+      <div class="hero-bottom"><span>YOUR WATCHLIST. YOUR PACE.</span><span>01 — ∞</span></div>
+    </section>
+
+    <section class="dashboard" aria-label="Watch progress">
+      <div class="progress-copy"><div><span class="section-kicker">YOUR PROGRESS</span><strong id="progress-label">0 of 0 watched</strong></div><span class="progress-percent" id="progress-percent">0%</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Watchlist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+      <div class="dash-foot"><span id="progress-message">Every saga starts somewhere.</span><button id="reset-button" class="text-button" type="button">Reset progress</button></div>
+    </section>
+
+    <section class="roadmap" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="roadmap-heading"><div><p class="section-kicker">THE COLLECTION</p><h2 id="roadmap-title">THE WATCH <span>ORDER</span></h2></div><span class="entry-count" id="entry-count"></span></div>
+      <div class="controls">
+        <label class="search-wrap"><span class="sr-only">Search titles</span><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a movie or series…" autocomplete="off"></label>
+        <div class="filters" role="group" aria-label="Filter titles"><button class="filter active" data-filter="all" type="button">ALL</button><button class="filter" data-filter="unwatched" type="button">TO WATCH</button><button class="filter" data-filter="watched" type="button">WATCHED</button></div>
+      </div>
+      <div id="roadmap-list" class="timeline"></div>
+      <p class="empty-state" id="empty-state" hidden>No titles match that search. Try another name.</p>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">M</span><span>MARVEL<span class="brand-light"> ROADMAP</span></span></a><p>A fan-made watch guide. Not affiliated with Marvel Studios.</p><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
+</body>
+</html>
