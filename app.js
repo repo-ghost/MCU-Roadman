@@ -81,13 +81,14 @@ function posterPath(title) {
 function render() {
   const query = search.value.trim().toLowerCase();
   const visible = titles.map((item, index) => ({ ...item, index })).filter(item => item.title.toLowerCase().includes(query));
-  const groups = new Map();
+  const groups = [];
   visible.forEach(item => {
-    if (!groups.has(item.group)) groups.set(item.group, []);
-    groups.get(item.group).push(item);
+    const last = groups[groups.length - 1];
+    if (last && last.name === item.group) last.items.push(item);
+    else groups.push({ name: item.group, items: [item] });
   });
   list.replaceChildren();
-  groups.forEach((items, group) => {
+  groups.forEach(({ name: group, items }) => {
     const section = document.createElement('section');
     section.className = 'timeline-group';
     const heading = document.createElement('div');
