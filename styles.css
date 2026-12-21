@@ -41,18 +41,6 @@ h1 span{color:var(--red)}
 .hero-stamp b{font:400 55px var(--font-display);color:rgba(230,36,41,.75);line-height:1}
 .hero-bottom{position:absolute;bottom:0;left:0;right:0;z-index:1;padding:17px max(6vw,24px);border-top:1px solid rgba(255,255,255,.09);display:flex;justify-content:space-between;color:#858994;font-size:9px;letter-spacing:.16em}
 
-/* ---------- Progress dashboard ---------- */
-.dashboard{max-width:1280px;margin:-1px auto 0;padding:35px max(4vw,24px) 33px;border-bottom:1px solid var(--line)}
-.progress-copy{display:flex;align-items:end;justify-content:space-between}
-.progress-copy div{display:flex;align-items:baseline;gap:18px}
-.progress-copy strong{font-size:13px;font-weight:600}
-.progress-percent{font:700 24px var(--font-display);color:var(--gold)}
-.progress-track{height:4px;background:#252832;margin:16px 0 11px;overflow:hidden}
-.progress-track span{display:block;width:0;height:100%;background:var(--red);transition:width .35s ease}
-.dash-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
-.text-button{border:0;background:none;color:#a8abb4;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.text-button:hover{color:#fff}
-
 /* ---------- Roadmap + controls ---------- */
 .roadmap{max-width:1280px;margin:auto;padding:55px max(4vw,24px) 90px}
 .roadmap-heading{display:flex;justify-content:space-between;align-items:end}
@@ -171,8 +159,6 @@ footer p{color:#777d88;font-size:10px}
   .hero-stamp{right:9%;top:22%;width:108px;height:108px;opacity:.55}
   .hero-stamp b{font-size:36px}
   .hero-stamp span{font-size:7px}
-  .dashboard{padding:26px 21px}
-  .progress-copy div{display:flex;flex-direction:column;gap:6px}
   .roadmap{padding:44px 19px 65px}
   .roadmap-heading h2{font-size:42px}
   .controls{display:block;margin:22px 0 29px}

@@ -25,6 +25,5 @@ See [`assets/posters/README.md`](assets/posters/README.md) for details. Missing 
 
 - Responsive layout for phones, tablets, and desktop
 - Search and watched / unwatched filters
-- Progress indicator and local browser storage
-- Reset progress control
+- Local browser storage for watched titles
 - Lightweight, dependency-free JavaScript

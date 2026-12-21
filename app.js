@@ -174,16 +174,6 @@ function render() {
   });
   empty.hidden = visible.length !== 0;
   document.querySelector('#entry-count').textContent = `${titles.length} TITLES`;
-  updateProgress();
-}
-function updateProgress() {
-  const count = watched.size;
-  const percent = Math.round(count / titles.length * 100);
-  document.querySelector('#progress-label').textContent = `${count} of ${titles.length} watched`;
-  document.querySelector('#progress-percent').textContent = `${percent}%`;
-  document.querySelector('#progress-fill').style.width = `${percent}%`;
-  document.querySelector('.progress-track').setAttribute('aria-valuenow', String(percent));
-  document.querySelector('#progress-message').textContent = percent === 100 ? 'Universe explored. What a journey.' : count ? 'The universe is opening up.' : 'Every saga starts somewhere.';
 }
 search.addEventListener('input', render);
 document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
@@ -191,9 +181,4 @@ document.querySelectorAll('.filter').forEach(button => button.addEventListener('
   document.querySelectorAll('.filter').forEach(filter => filter.classList.toggle('active', filter === button));
   render();
 }));
-document.querySelector('#reset-button').addEventListener('click', () => {
-  if (!watched.size || window.confirm('Clear all your watch progress?')) {
-    watched.clear(); persist(); render();
-  }
-});
 render();
